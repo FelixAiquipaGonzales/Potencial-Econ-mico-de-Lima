@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tabla de Datos - Catastro San Bartolome</title>
+    <style>
+        /* Estilos generales para la tabla */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            table-layout: fixed; /* Para controlar mejor el ancho de columnas */
+            font-family: Arial, sans-serif;
+        }
+        thead th {
+            background-color: #ff4f42;
+            color: white;
+            padding: 12px 8px;
+            text-align: left;
+            word-wrap: break-word;
+        }
+        tbody td {
+            border: 1px solid #dddddd;
+            padding: 10px 8px;
+            word-wrap: break-word;
+        }
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9; /* Zebra stripes para filas pares */
+        }
+        tbody tr:hover {
+            background-color: #d6eeee; /* Resalta fila al pasar el mouse */
+        }
+        /* Estilo para el enlace */
+        a {
+            color: #0077cc;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        a:hover, a:focus {
+            text-decoration: underline;
+            color: #004a80;
+        }
+        /* Estilos para el encabezado */
+        header {
+            background-color: #05050D;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: white;
+        }
+        header img {
+            width: 180px;
+            height: auto;
+            display: block;
+        }
+        header h1 {
+            font-size: 1.6rem;
+            margin: 0;
+            color: #fff;
+            font-weight: 700;
+        }
+        /* Estilo para el input de búsqueda */
+        #filtroID {
+            margin: 20px 0;
+            padding: 10px 12px;
+            width: 100%;
+            max-width: 400px;
+            font-size: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        /* Responsive */
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            #filtroID {
+                max-width: 100%;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            thead tr {
+                display: none; /* Oculta encabezado en móvil */
+            }
+            tbody tr {
+                margin-bottom: 15px;
+                border: 1px solid #ccc;
+                border-radius: 8px;
+                padding: 10px;
+            }
+            tbody td {
+                border: none;
+                padding: 6px 10px;
+                position: relative;
+                padding-left: 50%;
+                text-align: left;
+            }
+            tbody td::before {
+                position: absolute;
+                top: 50%;
+                left: 15px;
+                transform: translateY(-50%);
+                font-weight: 700;
+                white-space: nowrap;
+                content: attr(data-label);
+                color: #333;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Imagenes/Aiquipa.jpg" alt="Logo de la empresa" />
+    <h1>"FICHAS DE POTENCIALIDADES DE ACTIVIDADES ECONOMICAS EN EL SECTOR 07 DE CERCADO DE CERCADO DE LIMA"</h1>
+</header>
+
+<input type="text" id="filtroID" placeholder="Buscar por ID" onkeyup="filtrarTabla()" aria-label="Buscar por Código de lote" />
+
+<table id="dataTable" role="table" aria-label="Tabla de catastro de San Bartolome">
+    <thead>
+        <tr>
+            <th scope="col">Código de lote</th>
+            <th scope="col">Código de Manzana</th>
+            <th scope="col">Condición de la calle</th>
+            <th scope="col">Actividad Económica</th>
+            <th scope="col">Ficha Catastral</th>
+        </tr>
+    </thead>
+    <tbody>
+<tr>
+    <td data-label="Código de lote">001</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Parques</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 001">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">003</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 003">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">004</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Colegios</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 004">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">005</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 005">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">006</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Gastronomia</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 006">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">007</td>
+    <td data-label="Código de Manzana">001</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Colegios</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 007">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">011</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 011">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">013</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 013">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">015</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Gastronomia</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 015">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">016</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 016">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">017</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 017">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">018</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 018">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">024</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 024">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">027</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 027">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">034</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Colegios</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 034">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">035</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Gastronomia</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 035">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">041</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 041">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">044</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 044">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">045</td>
+    <td data-label="Código de Manzana">002</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 045">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">025</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 025">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">026</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 026">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">013</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Parques</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 013">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">021</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 021">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">022</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 022">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">023</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Sucio</td>
+    <td data-label="Actividad Económica">Gastronomia</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 023">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">032</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 032">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">035</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 035">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">078</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 078">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">083</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Comercio</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 083">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+<tr>
+    <td data-label="Código de lote">090</td>
+    <td data-label="Código de Manzana">003</td>
+    <td data-label="Condición de la calle">Limpio</td>
+    <td data-label="Actividad Económica">Colegios</td>
+    <td data-label="Ficha Catastral">
+        <a href="#" title="Acceder a la ficha catastral del lote 090">Acceder Fichas Catastrales</a>
+    </td>
+</tr>
+
+    </tbody>
+</table>
+
+<script>
+    function filtrarTabla() {
+        const input = document.getElementById('filtroID');
+        const filter = input.value.toUpperCase();
+        const table = document.getElementById('dataTable');
+        const trs = table.tBodies[0].getElementsByTagName('tr');
+
+        for (let i = 0; i < trs.length; i++) {
+            const td = trs[i].getElementsByTagName('td')[0]; // Filtra por Código de lote (primer td)
+            if (td) {
+                const txtValue = td.textContent || td.innerText;
+                trs[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
+            }
+        }
+    }
+</script>
+
+</body>
+</html>

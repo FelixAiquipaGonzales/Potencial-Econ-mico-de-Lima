@@ -1,0 +1,241 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Tipografía y fondo */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  /* Imagen de fondo */
+  background-image: url('Imagenes/colaboradores_background.webp'); /* Reemplaza con la ruta real */
+  background-size: cover;           /* La imagen cubre todo el fondo */
+  background-repeat: no-repeat;     /* No se repite */
+  background-position: center center; /* Centrada */
+  background-attachment: fixed;     /* Fondo fijo al hacer scroll */
+}
+
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+header h1 {
+  font-size:6rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+header p {
+  font-size:4rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Contenedor del podio */
+.podium {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Cada estudiante */
+.student {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 15px 15px 0 0;
+  box-shadow: 0 8px px rgba(0,0,0,0.3);
+  padding: 1.5rem 1.2rem 2rem;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  width: 200px;
+  transition: transform 0.3s ease;
+}
+
+/* Efecto hover */
+.student:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* Foto */
+.student img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  object-fit: cover;
+  margin-bottom: 1rem;
+  box-shadow: 0 0 15px rgba(255,255,255,0.5);
+}
+
+/* Nombre */
+.student h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+/* Datos */
+.student p {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+  font-weight: 500;
+  text-shadow: 0 0 5px rgba(0,0,0,0.3);
+}
+
+/* Número de puesto */
+.place {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: gold;
+  color: #222;
+  font-weight: 700;
+  font-size: 2.5rem;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  line-height: 70px;
+  box-shadow:
+    0 0 10px gold,
+    inset 0 0 15px #fff;
+  text-shadow: 0 0 5px #b8860b;
+  user-select: none;
+}
+
+/* Alturas para simular podio */
+.first {
+  height: 320px;
+  background: linear-gradient(145deg, #ffd700, #ffb700);
+  color: #222;
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.7);
+}
+
+.first .place {
+  background: #ffd700;
+  color: #222;
+  box-shadow:
+    0 0 20px #ffd700,
+    inset 0 0 20px #fff;
+}
+
+.second {
+  height: 280px;
+  background: linear-gradient(145deg, #c0c0c0, #a9a9a9);
+  color: #222;
+  box-shadow: 0 10px 20px rgba(192, 192, 192, 0.7);
+}
+
+.second .place {
+  background: #c0c0c0;
+  color: #222;
+  box-shadow:
+    0 0 15px #c0c0c0,
+    inset 0 0 20px #fff;
+}
+
+.third {
+  height: 280px;
+  background: linear-gradient(145deg, #c0c0c0, #a9a9a9);
+  color: #222;
+  box-shadow: 0 10px 20px rgba(173, 49, 255, 0.7);
+}
+
+.third .place {
+  background: #ffbaba;
+  color: #222;
+  box-shadow:
+    0 0 15px #c0c0c0,
+    inset 0 0 20px #cee21d;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .podium {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .student {
+    width: 90%;
+    max-width: 350px;
+    margin-bottom: 2rem;
+    height: auto !important;
+  }
+
+  .place {
+    position: relative;
+    top: 0;
+    left: 0;
+    transform: none;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Responsividad para pantallas pequeñas (menos de 480px) */
+@media only screen and (max-width: 480px) {
+
+  /* Ajustar padding del main para que no sea tan grande */
+  main {
+    padding: 20px !important;
+  }
+
+  /* Section ocupa casi todo el ancho */
+  section {
+    width: 90% !important;
+    padding: 20px !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Imagen: centrar y ajustar tamaño */
+  .imagen {
+    display: flex !important;
+    justify-content: center !important;
+    margin-left: 0 !important;
+    margin-top: 20px !important; /* quitar margen negativo y agregar espacio */
+    max-width: 90% !important;
+  }
+
+  .imagen img {
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: none !important;
+  }
+
+  /* Header: centrar contenido y ajustar logo */
+  header {
+    flex-direction: column !important;
+    padding: 15px !important;
+  }
+
+  header img {
+    margin: 0 0 10px 0 !important;
+    width: 180px !important;
+  }
+
+  /* Nav: más espaciado vertical */
+  nav ul {
+    margin: 20px 0 0 0 !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  nav ul li {
+    margin: 10px 0 !important;
+  }
+}
