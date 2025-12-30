@@ -1,427 +1,559 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tabla de Datos - Catastro San Bartolome</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Base Alfanumérica | Felix Aldimar Aiquipa Gonzales</title>
+    <meta name="description"
+        content="Base de datos alfanumérica de actividades económicas en el Cercado de Lima. Gestionado por Felix Aldimar Aiquipa Gonzales.">
+    <meta name="keywords"
+        content="Felix Aldimar Aiquipa Gonzales, XGEOSPACE, Base de Datos Lima, Cercado de Lima, Actividades Económicas, Catastro Alfanumérico">
+    <meta name="google-site-verification" content="I_PIuD_pCW-cHMjsMG3lCcNYjvj7HdUuCgKLVw6q5O0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
     <style>
-        /* Estilos generales para la tabla */
+        /* Table Specific Overrides */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 12px;
+            background: rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
         table {
-            border-collapse: collapse;
             width: 100%;
-            table-layout: fixed; /* Para controlar mejor el ancho de columnas */
-            font-family: Arial, sans-serif;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-top: 0;
+            color: var(--text-muted);
         }
-        thead th {
-            background-color: #ff4f42;
-            color: white;
-            padding: 12px 8px;
+
+        th,
+        td {
+            padding: 1.2rem 1.5rem;
             text-align: left;
-            word-wrap: break-word;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
-        tbody td {
-            border: 1px solid #dddddd;
-            padding: 10px 8px;
-            word-wrap: break-word;
+
+        th {
+            background: rgba(56, 189, 248, 0.05);
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
         }
-        tbody tr:nth-child(even) {
-            background-color: #f9f9f9; /* Zebra stripes para filas pares */
+
+        tr:last-child td {
+            border-bottom: none;
         }
-        tbody tr:hover {
-            background-color: #d6eeee; /* Resalta fila al pasar el mouse */
+
+        tr:hover td {
+            background: rgba(56, 189, 248, 0.02);
+            color: var(--text-main);
         }
-        /* Estilo para el enlace */
-        a {
-            color: #0077cc;
-            text-decoration: none;
-            font-weight: 600;
+
+        .btn-outline {
+            border-radius: 8px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+            padding: 0.5rem 1rem;
+            border-color: rgba(56, 189, 248, 0.3);
         }
-        a:hover, a:focus {
-            text-decoration: underline;
-            color: #004a80;
+
+        .btn-outline:hover {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
         }
-        /* Estilos para el encabezado */
-        header {
-            background-color: #05050D;
-            padding: 20px;
+
+        /* Filter Controls */
+        .table-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            background: rgba(15, 23, 42, 0.4);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-left: 0.5rem;
+        }
+
+        .table-filters input,
+        .table-filters select {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .table-filters input:focus,
+        .table-filters select:focus {
+            border-color: var(--primary);
+            background: rgba(0, 0, 0, 0.5);
+            outline: none;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Independent Page Aesthetics */
+        body {
+            background: radial-gradient(circle at top left, #1e293b, #0f172a);
+        }
+
+        .data-header {
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            padding: 2rem 0;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-branding {
             display: flex;
             align-items: center;
-            gap: 20px;
-            color: white;
+            gap: 1.5rem;
         }
-        header img {
-            width: 180px;
-            height: auto;
-            display: block;
+
+        .header-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
         }
-        header h1 {
-            font-size: 1.6rem;
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
             margin: 0;
-            color: #fff;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0.2rem 0 0;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: right;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.2rem;
             font-weight: 700;
+            color: #fff;
         }
-        /* Estilo para el input de búsqueda */
-        #filtroID {
-            margin: 20px 0;
-            padding: 10px 12px;
-            width: 100%;
-            max-width: 400px;
-            font-size: 1rem;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
+
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: var(--primary);
+            letter-spacing: 1px;
         }
-        /* Responsive */
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
-            #filtroID {
-                max-width: 100%;
-            }
-            table, thead, tbody, th, td, tr {
-                display: block;
-            }
-            thead tr {
-                display: none; /* Oculta encabezado en móvil */
-            }
-            tbody tr {
-                margin-bottom: 15px;
-                border: 1px solid #ccc;
-                border-radius: 8px;
-                padding: 10px;
-            }
-            tbody td {
-                border: none;
-                padding: 6px 10px;
-                position: relative;
-                padding-left: 50%;
-                text-align: left;
-            }
-            tbody td::before {
-                position: absolute;
-                top: 50%;
-                left: 15px;
-                transform: translateY(-50%);
-                font-weight: 700;
-                white-space: nowrap;
-                content: attr(data-label);
-                color: #333;
-            }
+
+        .info-banner {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 1.2rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .banner-icon {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        /* Lighten existing components */
+        .table-filters,
+        .card.glass {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(255, 255, 255, 0.1);
         }
     </style>
 </head>
+
 <body>
 
-<header>
-    <img src="Imagenes/Aiquipa.jpg" alt="Logo de la empresa" />
-    <h1>"FICHAS DE POTENCIALIDADES DE ACTIVIDADES ECONOMICAS EN EL SECTOR 07 DE CERCADO DE CERCADO DE LIMA"</h1>
-</header>
+    <!-- Independent Top Bar -->
+    <header class="data-header">
+        <div class="container header-flex">
+            <div class="header-branding">
+                <i class="fas fa-database header-icon"></i>
+                <div>
+                    <h1 class="header-title">Base Alfanumérica</h1>
+                    <p class="header-subtitle">Gestión Alfanumérica del Cercado de Lima</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-value">Sector 07</span>
+                    <span class="stat-label">Área de Estudio</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-value">Activo</span>
+                    <span class="stat-label">Estado de Base</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-<input type="text" id="filtroID" placeholder="Buscar por ID" onkeyup="filtrarTabla()" aria-label="Buscar por Código de lote" />
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <span>Sincronizando Base de Datos...</span>
+    </div>
 
-<table id="dataTable" role="table" aria-label="Tabla de catastro de San Bartolome">
-    <thead>
-        <tr>
-            <th scope="col">Código de lote</th>
-            <th scope="col">Código de Manzana</th>
-            <th scope="col">Condición de la calle</th>
-            <th scope="col">Actividad Económica</th>
-            <th scope="col">Ficha Catastral</th>
-        </tr>
-    </thead>
-    <tbody>
-<tr>
-    <td data-label="Código de lote">001</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Parques</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 001">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">003</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 003">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">004</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Colegios</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 004">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">005</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 005">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">006</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Gastronomia</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 006">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">007</td>
-    <td data-label="Código de Manzana">001</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Colegios</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 007">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">011</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 011">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">013</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 013">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">015</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Gastronomia</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 015">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">016</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 016">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">017</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 017">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">018</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 018">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">024</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 024">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">027</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 027">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">034</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Colegios</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 034">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">035</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Gastronomia</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 035">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">041</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 041">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">044</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 044">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">045</td>
-    <td data-label="Código de Manzana">002</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 045">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">025</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 025">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">026</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 026">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">013</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Parques</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 013">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">021</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 021">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">022</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 022">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">023</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Sucio</td>
-    <td data-label="Actividad Económica">Gastronomia</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 023">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">032</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 032">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">035</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 035">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">078</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 078">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">083</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Comercio</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 083">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
-<tr>
-    <td data-label="Código de lote">090</td>
-    <td data-label="Código de Manzana">003</td>
-    <td data-label="Condición de la calle">Limpio</td>
-    <td data-label="Actividad Económica">Colegios</td>
-    <td data-label="Ficha Catastral">
-        <a href="#" title="Acceder a la ficha catastral del lote 090">Acceder Fichas Catastrales</a>
-    </td>
-</tr>
+    <main class="container" style="padding-top: 3rem; padding-bottom: 5rem;">
 
-    </tbody>
-</table>
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <i class="fas fa-info-circle banner-icon"></i>
+            <p style="margin:0; font-size: 0.9rem; color: #cbd5e1;">Estás consultando el repositorio de
+                <strong>Potencialidades Económicas</strong>. Usa los filtros inteligentes para segmentar los datos por
+                lote o actividad.
+            </p>
+        </div>
 
-<script>
-    function filtrarTabla() {
-        const input = document.getElementById('filtroID');
-        const filter = input.value.toUpperCase();
-        const table = document.getElementById('dataTable');
-        const trs = table.tBodies[0].getElementsByTagName('tr');
+        <!-- Advanced Filters -->
+        <div class="table-filters">
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-search"></i> Buscar Lote</span>
+                <input type="text" id="filtroLote" placeholder="Ej: 001...">
+            </div>
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-th"></i> Manzana</span>
+                <input type="text" id="filtroManzana" placeholder="Ej: 002...">
+            </div>
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-filter"></i> Condición</span>
+                <select id="filtroCondicion">
+                    <option value="">Todas</option>
+                    <option value="Limpio">Limpio</option>
+                    <option value="Sucio">Sucio</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <span class="filter-label"><i class="fas fa-store"></i> Actividad</span>
+                <input type="text" id="filtroActividad" placeholder="Buscar actividad...">
+            </div>
+        </div>
 
-        for (let i = 0; i < trs.length; i++) {
-            const td = trs[i].getElementsByTagName('td')[0]; // Filtra por Código de lote (primer td)
-            if (td) {
-                const txtValue = td.textContent || td.innerText;
-                trs[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? '' : 'none';
-            }
-        }
-    }
-</script>
+        <div class="card glass">
+            <div class="table-container">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th scope="col">Lote</th>
+                            <th scope="col">Manzana</th>
+                            <th scope="col">Condición</th>
+                            <th scope="col">Actividad</th>
+                            <th scope="col">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Sample Data - Ideally this should be dynamic or full list preserved -->
+                        <!-- I will include the rows provided in the original file, but cleaned up -->
+                        <tr>
+                            <td>001</td>
+                            <td>001</td>
+                            <td>Sucio</td>
+                            <td>Parques</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>003</td>
+                            <td>001</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>004</td>
+                            <td>001</td>
+                            <td>Sucio</td>
+                            <td>Colegios</td>
+                            <td><a href="1_tabla.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>005</td>
+                            <td>001</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="1_tabla.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>006</td>
+                            <td>001</td>
+                            <td>Sucio</td>
+                            <td>Gastronomia</td>
+                            <td><a href="1_tabla.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>007</td>
+                            <td>001</td>
+                            <td>Limpio</td>
+                            <td>Colegios</td>
+                            <td><a href="1_tabla.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>011</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>013</td>
+                            <td>002</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>015</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Gastronomia</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>016</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>017</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>018</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>024</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>027</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>034</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Colegios</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>035</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Gastronomia</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>041</td>
+                            <td>002</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>044</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>045</td>
+                            <td>002</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>025</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>026</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>013</td>
+                            <td>003</td>
+                            <td>Sucio</td>
+                            <td>Parques</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>021</td>
+                            <td>003</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>022</td>
+                            <td>003</td>
+                            <td>Sucio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>023</td>
+                            <td>003</td>
+                            <td>Sucio</td>
+                            <td>Gastronomia</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>032</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>035</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>078</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>083</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Comercio</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr>
+                            <td>090</td>
+                            <td>003</td>
+                            <td>Limpio</td>
+                            <td>Colegios</td>
+                            <td><a href="fichas.html" class="btn btn-outline"
+                                    style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">Ver Ficha</a></td>
+                        </tr>
+                        <tr id="noResultsRow" class="no-results">
+                            <td colspan="5">No se encontraron resultados</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
 
+    </main>
+
+    <!-- Block Global Widgets Injection for this specific page -->
+    <script>
+        window.isIndependentPage = true;
+    </script>
+    <div class="landing-footer">
+        &copy; 2025 XGEOSPACE | GEOM. FELIX ALDIMAR AIQUIPA GONZALES | DERECHOS RESERVADOS
+    </div>
+
+    <script src="js/script.js"></script>
 </body>
+
 </html>

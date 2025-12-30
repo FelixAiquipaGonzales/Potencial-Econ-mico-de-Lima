@@ -1,66 +1,157 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Catálogo de Productos</title>
-  <link rel="stylesheet" href="productos.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Catálogo de soluciones geomáticas, bases de datos PostGIS y procesamiento de datos LIDAR/UAV por Felix Aldimar Aiquipa Gonzales.">
+  <meta name="keywords"
+    content="Felix Aldimar Aiquipa Gonzales, XGEOSPACE, Productos GIS, LIDAR Lima, PostGIS, Mapas Cercado de Lima, Fotogrametría">
+  <meta name="author" content="Felix Aldimar Aiquipa Gonzales">
+  <meta name="google-site-verification" content="I_PIuD_pCW-cHMjsMG3lCcNYjvj7HdUuCgKLVw6q5O0" />
+  <link rel="icon" sizes="16x16 32x32 48x48" type="image/png" href="Imagenes/icono.jpg">
+  <title>CATÁLOGO | XGEOSPACE</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/fontawesome-all.min.css">
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-  <header>
-    <h1>Catálogo de Resultados del Proyecto</h1>
-  </header>
-
-  <main>
-    <div class="container">
-      <div class="card">
-        <img src="Imagenes/Modelo grafico de la base de datos.bmp" alt="Modelo Logico y Fisico de la base de datos." />
-        <h2>Creación de Una base de datos Geoespacial</h2>
-        <p>Para del desarrolo del geovisor, se creo inicialmente una base de datos geoespacial, donde haciendo uso de nuestras 
-            facultades de geomatica, se realizo un modelo grafico de la base de datos del cual se procedió a programar y haciendo conexion con archivos
-        shapefile y vectorizando de manera automatica en la base de datos, se obtiene datos persistentes y confiables.
-        posterior al analisis de los datos, se procedió a la creación de un geovisor, el cual permite visualizar los datos de manera interactiva.</p>
-    
-        </p>
-        </p>
+  <!-- Navigation -->
+  <nav class="navbar glass">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <img src="Imagenes/Aiquipa.jpg" alt="Felix Aiquipa" class="navbar-logo-img">
+        POTENCIALES ACTIVIDADES ECONOMICAS EN CERCADO DE LIMA
+      </a>
+      <div class="menu-toggle">
+        <i class="fas fa-bars"></i>
       </div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Mapa</a></li>
+        <li><a href="acerca.html" class="nav-link">Acerca de</a></li>
+        <li><a href="productos.html" class="nav-link active">Productos</a></li>
+        <li><a href="contacto.html" class="nav-link">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
 
-      <div class="card">
-        <img src="Imagenes/metashape.png" alt="Procesamiento de aerofotografias" />
-        <h2>Procesamiento de aerofotografias</h2>
-        <p>Para tener mayor precisión a la hora de vectorizar, se realizo un vuelo fotogramétrico donde se procedio a volar nuestra muestra de estudio. <br>
-            Los resultados fueron los esperados, de las cuales se pudo obtener con el procesamiento la ortofoto de la zona de estudio.
-        <br>
-        <br>
-            Posterior a esto, se procedió insertar los datos vectorizados por el PostGIS Bundle y se procedió a la vectorización de los datos, obteniendo una base de datos geoespacial con datos confiables y persistentes.
-        </p>
-      </div>
-
-      <div class="card">
-        <img src="Imagenes/lidar.png" alt="Vuelo LIDAR" />
-        <h2>Procesamiento de nube de puntos Lidar</h2>
-        <p>Durante el vuelo fotogramétrico, se procedió a realizar un vuelo LIDAR, donde se obtuvo una nube de puntos de la zona de estudio. <br>
-            Posterior a esto, se procedió a procesar la nube de puntos obtenida, donde se obtuvo un modelo digital del terreno y un modelo digital de superficie.
-            <br>
-            El procesamiento de la nube de puntos LIDAR, se realizo con el software de procesamiento de nubes de puntos Global Mapper y ArcGIS Pro, donde se procedió a filtrar la nube de puntos obtenida y se procedió a generar un modelo digital del terreno y un modelo digital de superficie.
-        </p>
-      </div>
-
-      <div class="card">
-        <img src="Imagenes/google_earth.png" alt="Caracterizacion" />
-        <h2>Caracterización Catastral</h2>
-        <p>Para la identificación de los predios potenciales a desarrollar una acitividad economica, se procedió a realizar una caracterización catastral de la zona de estudio. <br>
-            Para esto, se utilizo el software de Google Earth Pro, donde se procedió a identificar los predios potenciales a desarrollar una actividad economica, obteniendo una base de datos geoespacial con datos confiables y persistentes.
-            <br>
-            Posterior a esto, se procedió a realizar un análisis espacial de los datos obtenidos, donde se identificaron los predios potenciales a desarrollar una actividad economica. 
-            <br>
-            De las cuales estos se represento en el geovisor, donde se puede visualizar los predios potenciales a desarrollar una actividad economica.
-
-        </p>
+  <!-- Eloquent Hero -->
+  <header class="hero products-hero">
+    <div class="container text-center">
+      <div class="hero-content">
+        <span class="product-tag" style="color: #fff; opacity: 0.8;">Catálogo 2024</span>
+        <h1 style="font-size: 3.5rem; margin-top: 0.5rem;">SOLUCIONES <span
+            style="color: var(--primary);">GEOMÁTICAS</span></h1>
+        <p style="font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto;">Ingeniería de datos de alta
+          precisión y análisis territorial avanzado para la toma de decisiones estratégicas.</p>
       </div>
     </div>
-  </main>
+  </header>
 
+  <!-- Products Content -->
+  <section class="container" style="padding-bottom: 8rem;">
+    <div class="eloquent-grid">
+
+      <!-- Card 1: Base de Datos -->
+      <div class="eloquent-card">
+        <div class="product-image-wrapper">
+          <img src="Imagenes/Modelo grafico de la base de datos.bmp" alt="Modelo BD">
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Data Engineering</span>
+          <h2 class="card-title">Base de Datos Geoespacial</h2>
+          <p class="card-desc">
+            Diseño e implementación de modelos PostGIS robustos. Optimización de consultas espaciales y arquitectura de
+            datos territorial con estándares internacionales.
+          </p>
+          <div style="margin-top: auto; padding-top: 1.5rem;">
+            <a href="javascript:void(0)" onclick="openModal('Productos/Modelos Logicos.pdf', 'Modelo de Base de Datos')"
+              class="nav-link"
+              style="border: 1px solid var(--primary); padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+              <i class="far fa-file-pdf"></i> Especificaciones Técnicas
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Fotogrametría -->
+      <div class="eloquent-card">
+        <div class="product-image-wrapper">
+          <img src="Imagenes/metashape.png" alt="Fotogrametría">
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Remote Sensing</span>
+          <h2 class="card-title">Procesamiento Fotogramétrico</h2>
+          <p class="card-desc">
+            Vuelos UAV de alta precisión y generación de Ortomosaicos con resolución centimétrica. Modelamiento digital
+            para análisis topográfico detallado.
+          </p>
+          <div style="margin-top: auto; padding-top: 1.5rem;">
+            <a href="javascript:void(0)" onclick="openModal('Productos/MAPA DE UBICACION.pdf', 'Mapa de Ubicación')"
+              class="nav-link"
+              style="border: 1px solid var(--primary); padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+              <i class="fas fa-map-marked-alt"></i> Mapa de Cobertura
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: LIDAR -->
+      <div class="eloquent-card"
+        style="border-color: rgba(56, 189, 248, 0.4); box-shadow: 0 0 30px rgba(56, 189, 248, 0.1);">
+        <div class="product-image-wrapper">
+          <img src="Imagenes/lidar.png" alt="LIDAR">
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Advanced Analytics</span>
+          <h2 class="card-title">Nube de Puntos LIDAR</h2>
+          <p class="card-desc">
+            Captura y clasificación de nubes de puntos de alta densidad. Generación de Modelos Digitales de Elevación
+            (DDE) y Superficie (MDS) para análisis urbano.
+          </p>
+          <div style="margin-top: auto; padding-top: 1.5rem;">
+            <a href="javascript:void(0)" onclick="openModal('VIDEO/VUELO VIRTUAL.mp4', 'Vuelo Virtual LIDAR')"
+              class="nav-link highlight-link"
+              style="background: var(--primary); color: #000; padding: 1rem 2rem; border-radius: 8px; font-weight: 700; display: inline-flex; align-items: center; gap: 0.5rem;">
+              <i class="fas fa-play-circle"></i> VUELO VIRTUAL INTERACTIVO
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Catastro -->
+      <div class="eloquent-card">
+        <div class="product-image-wrapper">
+          <img src="Imagenes/google_earth.png" alt="Catastro">
+        </div>
+        <div class="product-info">
+          <span class="product-tag">Territorial Management</span>
+          <h2 class="card-title">Caracterización Catastral</h2>
+          <p class="card-desc">
+            Identificación estratégica de sectores con potencial económico. Análisis multivariable para la planificación
+            urbana y gestión predial eficiente.
+          </p>
+          <div style="margin-top: auto; padding-top: 1.5rem;">
+            <a href="Productos/CERCADO_DE_LIMA_SECTOR_07.kmz" class="nav-link" download
+              style="border: 1px solid #94a3b8; padding: 0.8rem 1.5rem; border-radius: 8px; font-weight: 600; display: inline-block;">
+              <i class="fas fa-file-download"></i> Descargar Datos (KMZ)
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="landing-footer">
+    &copy; 2025 XGEOSPACE | GEOM. FELIX ALDIMAR AIQUIPA GONZALES | DERECHOS RESERVADOS
+  </div>
+
+  <script src="js/script.js"></script>
 </body>
+
 </html>

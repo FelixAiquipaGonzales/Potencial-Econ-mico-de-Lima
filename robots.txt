@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://potencial-economico-de-lima.web.app/sitemap.xml
